@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visar Comunicação Visual</title>
+<meta name="description" content="Envelopamento automotivo, delete chrome, frotas, fachadas em ACM, letra caixa, vitrines e neon flex em Joinville/SC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina premium, à noite — trabalho caprichado mostrado de perto
+   IDEA: a vitrine de uma oficina de envelopamento: carro preto fosco sob luz, faixa zebrada, letreiro amarelo
+   PICTURE: foto real da Mercedes em preto fosco sangrando até a borda, com a marca por cima
+   COLOUR and TYPE: preto #0b0b0c dominante, amarelo #ffc400 da marca, papel #f3f1ec nas seções claras; Archivo larga nos títulos
+   LAYOUT: abertura dividida, letreiro rolando, serviços em dois grupos com foto, portfólio em mosaico, processo, dúvidas, contato amarelo, rodapé */
+:root{color-scheme:light;--k:#0b0b0c;--k2:#151517;--k3:#222226;--y:#ffc400;--y2:#e6ad00;--paper:#f3f1ec;--card:#fff;--ink:#0b0b0c;--mute:#5c5b57;--line:#e2ded5;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-stretch:120%;font-weight:800;line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,4.4vw,58px)}
+h2{font-size:clamp(30px,3.8vw,48px)}
+h3{font-size:20px;font-stretch:112%;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,120px) max(5vw,18px)}
+.lead{font-size:17.5px;color:var(--mute);max-width:58ch}
+.dark{background:var(--k);color:#f2f1ec}.dark .lead{color:#a9a8a2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px "Archivo",sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--k)}
+.btn.y:hover{background:#ffd23f}
+.btn.k{background:var(--k);border-color:var(--k);color:var(--y)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+.sec-head .lead{max-width:46ch}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(11,11,12,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px max(5vw,18px);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;font-stretch:125%;font-size:20px;margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1.5px #ffc40066}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 0;opacity:.85;position:relative}
+.links a:hover{opacity:1}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--y);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.links a:hover::after{transform:scaleX(1)}
+.ig{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #ffffff30}
+.ig svg{width:20px;height:20px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff30;background:none;color:#fff;cursor:pointer}
+.burger svg{width:22px;height:22px;margin:auto;display:block}
+@media(max-width:900px){
+ .links,nav .ig,nav .btn{display:none}.burger{display:block}
+ header.open{background:var(--k)}
+ header.open .menu{display:grid}
+}
+.menu{display:none;gap:4px;padding:8px max(5vw,18px) 24px;background:var(--k);color:#fff}
+.menu a:not(.btn){text-decoration:none;font-size:22px;font-weight:700;font-stretch:115%;padding:12px 0;border-bottom:1px solid #ffffff14}
+.menu .btn{margin-top:16px}
+
+/* hero */
+.hero{position:relative;background:var(--k);color:#f4f3ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100vh,900px)}
+.hero-txt{align-self:center;justify-self:end;width:100%;max-width:690px;padding:150px max(5vw,18px) 72px}
+.place{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ffffff12;font-size:14px;font-weight:600;margin-bottom:26px}
+.place i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px #ffc40030}
+.hero h1 span{display:block;color:var(--y)}
+.hero .lead{color:#b4b3ad;margin-top:22px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .btn:not(.y){border-color:#ffffff40}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding:0;list-style:none;font-size:15px;color:#d4d3cd}
+.ticks li{display:flex;gap:9px;align-items:center}
+.ticks svg{width:18px;height:18px;color:var(--y);flex:none}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--k) 0%,#0b0b0c99 18%,transparent 50%),linear-gradient(0deg,#0b0b0caa,transparent 35%)}
+.tag{position:absolute;z-index:2;left:clamp(20px,4vw,56px);bottom:clamp(24px,4vw,52px);display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:16px;background:#0b0b0cd9;backdrop-filter:blur(8px);border:1px solid #ffffff1c;text-decoration:none}
+.tag img{position:static;width:54px;height:54px;border-radius:10px;object-fit:cover}
+.tag b{display:block;font-size:15px}.tag small{font-size:13.5px;color:#a9a8a2}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ .hero-img{order:-1;height:min(68vh,560px)}
+ .hero-img::before{background:linear-gradient(0deg,var(--k) 2%,transparent 55%),linear-gradient(180deg,#0b0b0cb0,transparent 30%)}
+ .hero-txt{justify-self:stretch;max-width:none;padding:0 max(5vw,18px) 56px;margin-top:-90px;position:relative;z-index:2}
+ .tag{display:none}
+}
+
+/* ticker */
+.ticker{background:var(--y);color:var(--k);overflow:hidden;border-block:3px solid var(--k);position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,var(--k) 0 10px,transparent 10px 20px)}
+.ticker::before{top:0}.ticker::after{bottom:0}
+.track{display:flex;width:max-content;animation:roll 38s linear infinite;padding:22px 0}
+.track span{font-weight:900;font-stretch:125%;font-size:clamp(18px,2vw,24px);white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.track span::after{content:"";width:10px;height:10px;background:var(--k);transform:rotate(45deg)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* services */
+.groups{display:grid;gap:clamp(20px,3vw,32px)}
+.group{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.group:nth-child(2){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.group:nth-child(2) .gimg{order:2}
+.gimg{position:relative;min-height:320px}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gimg h3{position:absolute;left:24px;bottom:22px;right:24px;color:#fff;font-size:clamp(26px,2.6vw,34px);text-shadow:0 2px 20px #0008}
+.gimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 55%)}
+.gimg h3{z-index:1}
+.svcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:clamp(8px,1.5vw,16px)}
+.svc{display:flex;gap:16px;padding:clamp(18px,2vw,26px);border-radius:16px;transition:background .2s}
+.svc:hover{background:var(--paper)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--y);display:grid;place-items:center;flex:none}
+.ico svg{width:24px;height:24px}
+.svc h4{margin:2px 0 6px;font-size:18px;font-stretch:112%;font-weight:800}
+.svc p{color:var(--mute);font-size:15.5px;line-height:1.5}
+@media(max-width:900px){.group,.group:nth-child(2){grid-template-columns:minmax(0,1fr)}.group:nth-child(2) .gimg{order:0}.gimg{min-height:240px}}
+@media(max-width:560px){.svcs{grid-template-columns:minmax(0,1fr)}}
+
+/* portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff2a;background:none;color:#e8e7e1;font:600 15px "Archivo",sans-serif;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:#ffffff60}
+.filters button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--k)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,19vw,250px);gap:14px;grid-auto-flow:dense}
+.work{all:unset;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--k3);display:block}
+.work.big{grid-column:span 2;grid-row:span 2}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover img{transform:scale(1.05)}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,#0006 30%,transparent 55%);transition:opacity .3s}
+.work .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;color:#fff}
+.work .cap small{display:inline-block;font-size:12.5px;font-weight:700;color:var(--k);background:var(--y);padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.work .cap b{display:block;font-size:17px;font-stretch:112%;line-height:1.2}
+.work.big .cap b{font-size:clamp(20px,2.2vw,28px)}
+.work .plus{position:absolute;z-index:1;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#0b0b0cb0;display:grid;place-items:center;color:#fff;opacity:0;transform:scale(.8);transition:all .25s}
+.work:hover .plus,.work:focus-visible .plus{opacity:1;transform:none}
+.work:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(170px,42vw,260px);gap:10px}.work .cap{left:12px;right:12px;bottom:12px}.work .cap b{font-size:15px}}
+.more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;color:#a9a8a2;font-size:15px}
+.more .btn{border-color:#ffffff40;color:#fff}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;max-height:94vh;color:#fff}
+dialog::backdrop{background:#050506ee;backdrop-filter:blur(6px)}
+.lb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--k2);border-radius:24px;overflow:hidden;border:1px solid #ffffff14}
+.lb-img{background:#000;display:grid;place-items:center;max-height:86vh}
+.lb-img img{max-height:86vh;width:100%;object-fit:contain}
+.lb-body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.lb-body small{color:var(--y);font-weight:700;font-size:14px}
+.lb-body p{color:#b4b3ad}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid #ffffff22;color:#d4d3cd}
+.lb-nav{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:18px}
+.lb-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff30;background:none;color:#fff;font-size:20px;cursor:pointer}
+.lb-nav span{color:#8d8c86;font-size:14px;margin-right:auto}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#0b0b0ccc;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:800px){.lb{grid-template-columns:minmax(0,1fr)}.lb-img img{max-height:56vh}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;position:relative}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:17px;margin-bottom:22px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:47px;left:80px;right:-18px;height:2px;background:repeating-linear-gradient(90deg,var(--k) 0 8px,transparent 8px 14px);opacity:.25}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.faqgrid aside .lead{margin:16px 0 26px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:22px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary i{width:34px;height:34px;border-radius:50%;background:var(--y);flex:none;position:relative;transition:transform .25s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.5px;background:var(--k);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 22px;max-width:62ch}
+@media(max-width:900px){.faqgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{background:var(--y);color:var(--k);position:relative}
+.ct::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,var(--k) 0 14px,var(--y) 14px 28px)}
+.ctgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ct .lead{color:#3d3315;margin-top:18px}
+.info{display:grid;gap:12px;margin-top:32px}
+.info a,.info div{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;font-size:16.5px}
+.info i{width:44px;height:44px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;flex:none}
+.info svg{width:20px;height:20px}
+form{background:var(--k);color:#f2f1ec;border-radius:28px;padding:clamp(22px,3.4vw,40px);display:grid;gap:16px;box-shadow:0 30px 60px #5a440033}
+form h3{font-size:24px}
+label{font-weight:600;font-size:14px;display:grid;gap:7px;color:#cfcec8}
+input,select,textarea{font:16px "Archivo",sans-serif;padding:13px 15px;border-radius:12px;border:1.5px solid #ffffff1f;background:var(--k2);color:#fff;min-height:50px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--y);outline:none}
+input[aria-invalid=true]{border-color:#ff6b5b}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#out{display:none;gap:10px;font-size:15px;background:var(--k2);border-radius:14px;padding:16px;border:1px dashed #ffffff30}
+#out.on{display:grid}
+@media(max-width:900px){.ctgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}form .btn{width:100%}}
+
+/* footer */
+footer{background:var(--k);color:#a9a8a2;padding:64px max(5vw,18px) 34px;font-size:15px}
+.fgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:36px}
+footer .brand{color:#fff;margin-bottom:16px}
+footer h4{color:#fff;font-size:15px;margin:0 0 14px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--y)}
+.legal{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid #ffffff14;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* floating whatsapp */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;height:58px;padding:0 22px 0 18px;border-radius:999px;background:var(--y);color:var(--k);font-weight:800;text-decoration:none;box-shadow:0 12px 30px #0006;transform:translateY(120px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.fab.on{transform:none}
+.fab svg{width:24px;height:24px}
+@media(max-width:520px){.fab span{display:none}.fab{padding:0;width:58px;justify-content:center}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.4z"/><path fill="currentColor" d="M9 8.2c.3-.4.7-.4.9 0l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.4.6 0 .9-.9.9-2.2 1-3.3.4a9 9 0 0 1-3.8-3.8c-.6-1.1-.5-2.4.4-3.3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header id="hdr">
+  <nav aria-label="Principal">
+    <a class="brand" href="#topo"><img src="img/logo.jpg" alt="">VISAR</a>
+    <div class="links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+    <a class="ig" href="https://www.instagram.com/visarcomunicacao/" aria-label="Instagram da Visar"><svg><use href="#i-ig"/></svg></a>
+    <a class="btn y" data-wa="Olá! Gostaria de um orçamento.">Pedir orçamento</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <div class="menu" id="menu">
+    <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    <a class="btn y" data-wa="Olá! Gostaria de um orçamento."><svg><use href="#i-wa"/></svg>Orçamento pelo WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="topo">
+  <div class="hero-txt">
+    <div class="place"><i></i>Joinville · Santa Catarina</div>
+    <h1>Envelopamento e comunicação visual <span>com acabamento de verdade.</span></h1>
+    <p class="lead">Troca de cor, delete chrome, frotas, fachadas em ACM, letra caixa, vitrines e neon flex. Do projeto à instalação, cada detalhe feito com capricho pela equipe Visar.</p>
+    <div class="ctas">
+      <a class="btn y" data-wa="Olá! Gostaria de um orçamento."><svg><use href="#i-wa"/></svg>Orçamento pelo WhatsApp</a>
+      <a class="btn" href="#portfolio">Ver trabalhos</a>
+    </div>
+    <ul class="ticks">
+      <li><svg><use href="#i-ok"/></svg>Carros, motos e frotas</li>
+      <li><svg><use href="#i-ok"/></svg>Fachadas e letreiros</li>
+      <li><svg><use href="#i-ok"/></svg>Geladeiras e móveis</li>
+    </ul>
+  </div>
+  <div class="hero-img">
+    <img src="img/mercedes.jpg" alt="Mercedes C180 envelopada em preto fosco pela Visar" fetchpriority="high">
+    <a class="tag" href="#portfolio"><img src="img/ram.jpg" alt=""><span><b>RAM em verde fosco</b><small>Veja no portfólio →</small></span></a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Tudo para a sua marca<br>ou o seu carro aparecer.</h2>
+      <p class="lead">Duas frentes, uma só equipe: envelopamento e comunicação visual, com projeto, produção e instalação.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band dark" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><h2>Trabalhos recentes</h2><p class="lead" style="margin-top:14px">Toque em uma foto para ver os detalhes.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar portfólio"></div>
+    </div>
+    <div class="bento" id="works"></div>
+    <div class="more"><span>Fotos de trabalhos publicados no Instagram da Visar.</span><a class="btn" href="https://www.instagram.com/visarcomunicacao/"><svg><use href="#i-ig"/></svg>Mais no @visarcomunicacao</a></div>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="x" id="dClose" aria-label="Fechar">×</button>
+  <div class="lb">
+    <div class="lb-img"><img id="dImg" alt=""></div>
+    <div class="lb-body">
+      <small id="dCat"></small>
+      <h3 id="dTitle" style="font-size:clamp(24px,2.4vw,32px)"></h3>
+      <p id="dText"></p>
+      <div class="tags" id="dTags"></div>
+      <a class="btn y" id="dCta" style="align-self:flex-start;margin-top:8px"><svg><use href="#i-wa"/></svg>Quero um parecido</a>
+      <div class="lb-nav"><span id="dCount"></span><button id="dPrev" aria-label="Anterior">←</button><button id="dNext" aria-label="Próximo">→</button></div>
+    </div>
+  </div>
+</dialog>
+
+<section class="band" id="processo">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Como trabalhamos</h2><p class="lead">Simples para você, caprichado na execução.</p></div>
+    <ol class="steps rv">
+      <li><div class="n">1</div><h3>Briefing e medidas</h3><p>Você manda fotos, medidas ou o modelo do veículo pelo WhatsApp. Se preciso, medimos no local.</p></li>
+      <li><div class="n">2</div><h3>Arte e aprovação</h3><p>Criamos ou ajustamos a arte e mostramos como vai ficar antes de produzir.</p></li>
+      <li><div class="n">3</div><h3>Produção</h3><p>Impressão, recorte e preparação do material escolhido para o seu projeto.</p></li>
+      <li><div class="n">4</div><h3>Aplicação e entrega</h3><p>Instalação limpa, acabamento nas bordas e orientações de cuidado.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="duvidas" style="padding-top:0">
+  <div class="wrap faqgrid">
+    <aside class="rv">
+      <h2>Dúvidas frequentes</h2>
+      <p class="lead">Não achou o que procura? Chama no WhatsApp que a gente responde.</p>
+      <a class="btn k" data-wa="Olá! Tenho uma dúvida."><svg><use href="#i-wa"/></svg>Tirar dúvida</a>
+    </aside>
+    <div class="rv" id="faq"></div>
+  </div>
+</section>
+
+<section class="band ct" id="contato">
+  <div class="wrap ctgrid">
+    <div class="rv">
+      <h2>Vamos orçar o seu projeto?</h2>
+      <p class="lead">Preencha ao lado e a mensagem já vai pronta para o nosso WhatsApp. Quanto mais detalhes — medidas, fotos, modelo do carro — mais rápido sai o orçamento.</p>
+      <div class="info">
+        <a data-wa="Olá! Gostaria de um orçamento."><i><svg><use href="#i-wa"/></svg></i><span id="waText"></span></a>
+        <a href="https://www.instagram.com/visarcomunicacao/"><i><svg><use href="#i-ig"/></svg></i>@visarcomunicacao</a>
+        <div><i><svg><use href="#i-pin"/></svg></i>Joinville – SC</div>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <h3>Pedido de orçamento</h3>
+      <div class="two">
+        <label>Seu nome<input id="fName" autocomplete="name"></label>
+        <label>Cidade<input id="fCity" autocomplete="address-level2" placeholder="Joinville"></label>
+      </div>
+      <label>Serviço<select id="fSvc"></select></label>
+      <label>Detalhes<textarea id="fMsg" placeholder="Ex.: preto fosco num Civic 2020, ou fachada de 6 m × 1,5 m em ACM com letra caixa"></textarea></label>
+      <button class="btn y" type="submit" style="justify-self:start"><svg><use href="#i-wa"/></svg>Gerar mensagem para o WhatsApp</button>
+      <div id="out" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <a class="brand" href="#topo"><img src="img/logo.jpg" alt="">VISAR</a>
+      <p style="max-width:40ch">Envelopamento e comunicação visual em Joinville/SC. Do projeto à instalação.</p>
+    </div>
+    <div><h4>Navegue</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#processo">Como trabalhamos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li><a data-wa="Olá!" id="fWa"></a></li><li><a href="https://www.instagram.com/visarcomunicacao/">Instagram</a></li><li>Joinville – SC</li></ul></div>
+  </div>
+  <div class="legal"><span id="copy"></span><span>Envelopamento · Comunicação visual</span></div>
+</footer>
+
+<a class="fab" id="fab" data-wa="Olá! Gostaria de um orçamento." aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg><span>Orçamento</span></a>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const WA="5547999762494",WA_TXT="(47) 99976-2494";
+const waUrl=m=>"https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(m);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+const GROUPS=[
+ {t:"Envelopamento",img:"ram",alt:"RAM envelopada em verde fosco",items:[
+  {t:"Envelopamento automotivo",d:"Troca de cor total ou parcial em carros e motos — fosco, brilho, cetim ou metálico, protegendo a pintura original.",i:'<path d="M3 15l2.5-5h13L21 15v4H3z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M7 10l2-4h6l2 4"/>'},
+  {t:"Delete chrome",d:"Frisos, grades, molduras e emblemas cromados cobertos em preto para um visual mais esportivo.",i:'<rect x="3" y="8" width="18" height="8" rx="3"/><path d="M7 12h10" stroke-dasharray="2 2"/>'},
+  {t:"Frotas e veículos comerciais",d:"Identidade visual em carros, vans, ônibus e caminhões, com adesivo impresso e laminado.",i:'<path d="M2 6h12v10H2zM14 9h4l3 4v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'},
+  {t:"Geladeiras e móveis",d:"Envelopamento de geladeiras, expositores, balcões e armários — liso, madeirado ou personalizado.",i:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 9h12M9 5.5v1.5M9 12v3"/>'}
+ ]},
+ {t:"Comunicação visual",img:"idealize",alt:"Fachada da Idealize com letreiro iluminado",items:[
+  {t:"Fachadas em ACM",d:"Fachadas comerciais completas, do projeto à instalação, com placas e totens.",i:'<path d="M3 21V9l9-5 9 5v12"/><path d="M3 9h18M9 21v-6h6v6"/>'},
+  {t:"Letra caixa",d:"Letras e logotipos em relevo, com ou sem iluminação, no padrão da sua marca.",i:'<path d="M4 20L9 4h2l5 16M6.5 14h7"/><path d="M19 4v16"/>'},
+  {t:"Vitrines e adesivos",d:"Adesivos de vitrine, jateado, placas recortadas e decoração de ambientes.",i:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M21 13l-8 8v-5a3 3 0 0 1 3-3z"/>'},
+  {t:"Neon flex",d:"Letreiros em neon de LED para fachadas, lojas, eventos e decoração.",i:'<path d="M4 16c0-8 6-8 6-3s7 5 7-3"/><path d="M20 6v.01"/>'}
+ ]}
+];
+$('groups').innerHTML=GROUPS.map(g=>`<article class="group rv"><div class="gimg"><img src="img/${g.img}.jpg" alt="${esc(g.alt)}" loading="lazy"><h3>${esc(g.t)}</h3></div><div class="svcs">${g.items.map(s=>`<div class="svc"><div class="ico">${ic(s.i)}</div><div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join('')}</div></article>`).join('');
+const ALL_SVC=GROUPS.flatMap(g=>g.items.map(s=>s.t));
+
+const words=["Envelopamento","Delete chrome","Frotas","Fachadas em ACM","Letra caixa","Vitrines","Neon flex","Geladeiras","Motos"];
+$('track').innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join('');
+
+const CATS=["Todos","Automotivo","Frotas","Fachadas","Placas e adesivos"];
+const WORKS=[
+ {t:"Mercedes C180 em preto fosco",c:"Automotivo",f:"mercedes",d:"O tradicional envelopamento em preto fosco que nunca sai de moda, feito com vinil Orafol/Oracal.",g:["Envelopamento total","Preto fosco"]},
+ {t:"RAM em verde fosco",c:"Automotivo",f:"ram",d:"Picape RAM com troca de cor completa em verde fosco.",g:["Envelopamento total","Verde fosco"]},
+ {t:"Fachada Idealize Imobiliária",c:"Fachadas",f:"idealize",d:"Fachada com letreiro iluminado e logotipo no padrão da marca. Todo grande resultado é alcançado nos detalhes.",g:["Fachada","Letreiro iluminado"]},
+ {t:"Van Luscar Climatização",c:"Frotas",f:"luscar-van",d:"Plotagem completa da van com logotipo, contato, serviços e painel lateral impresso.",g:["Frota","Adesivo impresso"]},
+ {t:"Aircross com detalhes em laranja",c:"Automotivo",f:"aircross",d:"Personalização com teto, retrovisores e detalhes em laranja contrastando com o branco.",g:["Envelopamento parcial","Personalização"]},
+ {t:"Letra caixa Bellora",c:"Fachadas",f:"bellora",d:"Projeto em letra caixa para loja de moda e beleza, entregue com capricho e qualidade.",g:["Letra caixa","Fachada comercial"]},
+ {t:"Mídia em ônibus",c:"Frotas",f:"onibus",d:"Adesivo traseiro em ônibus do transporte de Joinville para campanha de matrículas.",g:["Busdoor","Adesivo impresso"]},
+ {t:"Placa BS Detalhamento",c:"Placas e adesivos",f:"bs-placa",d:"Logotipo no padrão, impresso e recortado no formato da marca para estética automotiva.",g:["Placa recortada","Logotipo"]},
+ {t:"Detalhe da plotagem Luscar",c:"Frotas",f:"luscar-porta",d:"Logotipo, telefone e ícones de serviço aplicados na porta, com faixas laterais.",g:["Recorte e impressão","Frota"]}
+];
+let cat="Todos",list=[],cur=0;
+function renderFilters(){$('filters').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderWorks(){
+  list=WORKS.map((w,i)=>i).filter(i=>cat==="Todos"||WORKS[i].c===cat);
+  $('works').innerHTML=list.map((i,k)=>{const w=WORKS[i];return `<button class="work${k===0?' big':''}" data-k="${k}" aria-label="Ver ${esc(w.t)}"><img src="img/${esc(w.f)}.jpg" alt="" loading="lazy"><span class="plus"><svg width="18" height="18"><use href="#i-arr"/></svg></span><span class="cap"><small>${esc(w.c)}</small><b>${esc(w.t)}</b></span></button>`}).join('');
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderFilters();renderWorks()});
+renderFilters();renderWorks();
+
+const dlg=$('dlg');
+function show(k){
+  cur=(k+list.length)%list.length;const w=WORKS[list[cur]];
+  $('dImg').src=`img/${w.f}.jpg`;$('dImg').alt=w.t;$('dCat').textContent=w.c;$('dTitle').textContent=w.t;$('dText').textContent=w.d;
+  $('dTags').innerHTML=w.g.map(t=>`<span>${esc(t)}</span>`).join('');
+  $('dCta').href=waUrl(`Olá! Vi o trabalho "${w.t}" no site e gostaria de um orçamento parecido.`);
+  $('dCount').textContent=`${cur+1} de ${list.length}`;
+}
+$('works').addEventListener('click',e=>{const b=e.target.closest('.work');if(!b)return;show(+b.dataset.k);if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+const closeD=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+$('dClose').addEventListener('click',closeD);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+$('dPrev').addEventListener('click',()=>show(cur-1));
+$('dNext').addEventListener('click',()=>show(cur+1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const FAQ=[
+ ["Quanto tempo dura um envelopamento?","Depende do vinil escolhido e dos cuidados. Na entrega explicamos a durabilidade esperada para o material e como lavar e cuidar."],
+ ["O envelopamento estraga a pintura?","Com pintura original em bom estado, o vinil ajuda a proteger contra pequenos riscos e sol. A remoção feita por profissional não danifica a pintura."],
+ ["Dá para envelopar só uma parte do carro?","Sim. Teto, capô, retrovisores, faixas e delete chrome são serviços parciais bem procurados."],
+ ["Preciso ter a arte pronta?","Não. Podemos criar do zero, adaptar o seu logotipo ou só preparar o seu arquivo para produção."],
+ ["Vocês instalam no local?","Fachadas, letra caixa, vitrines e neon são instalados no local. Para carros e motos, combine pelo WhatsApp onde o serviço será feito."],
+ ["Como faço o orçamento?","Mande pelo WhatsApp o que precisa, com medidas ou modelo do veículo e, se possível, fotos. Respondemos com valor e prazo."]
+];
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('');
+
+$('fSvc').innerHTML=ALL_SVC.map(s=>`<option>${esc(s)}</option>`).join('')+'<option>Outro</option>';
+$('waText').textContent="WhatsApp "+WA_TXT;$('fWa').textContent="WhatsApp "+WA_TXT;
+$('copy').textContent="© "+new Date().getFullYear()+" Visar Comunicação Visual";
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waUrl(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('fName').value.trim();
+  if(!n){$('fName').setAttribute('aria-invalid','true');$('fName').focus();return}
+  $('fName').removeAttribute('aria-invalid');
+  const city=$('fCity').value.trim();
+  const msg=`Olá! Sou ${n}${city?` (${city})`:''}.\nGostaria de um orçamento de: ${$('fSvc').value}.\n${$('fMsg').value.trim()}`;
+  const out=$('out');out.className='on';
+  out.innerHTML=`<span>Mensagem pronta! Toque abaixo para abrir o WhatsApp.</span><a class="btn y" href="${esc(waUrl(msg))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Abrir conversa no WhatsApp</a>`;
+});
+
+const hdr=$('hdr'),fab=$('fab');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);fab.classList.toggle('on',y>innerHeight*.7)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('burger').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')){hdr.classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+}
+</script>
+</body>
+</html>
