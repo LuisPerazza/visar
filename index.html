@@ -345,9 +345,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <h3>Pedido de orçamento</h3>
       <div class="two">
         <label>Seu nome<input id="fName" autocomplete="name"></label>
-        <label>Cidade<input id="fCity" autocomplete="address-level2" placeholder="Joinville"></label>
+        <label>Empresa (opcional)<input id="fCo" autocomplete="organization" placeholder="Nome da empresa"></label>
       </div>
-      <label>Serviço<select id="fSvc"></select></label>
+      <div class="two">
+        <label>Cidade<input id="fCity" autocomplete="address-level2" placeholder="Joinville"></label>
+        <label>Serviço<select id="fSvc"></select></label>
+      </div>
       <label>Detalhes<textarea id="fMsg" placeholder="Ex.: preto fosco num Civic 2020, ou fachada de 6 m × 1,5 m em ACM com letra caixa"></textarea></label>
       <button class="btn y" type="submit" style="justify-self:start"><svg><use href="#i-wa"/></svg>Gerar mensagem para o WhatsApp</button>
       <div id="out" aria-live="polite"></div>
@@ -454,8 +457,19 @@ $('form').addEventListener('submit',e=>{
   e.preventDefault();const n=$('fName').value.trim();
   if(!n){$('fName').setAttribute('aria-invalid','true');$('fName').focus();return}
   $('fName').removeAttribute('aria-invalid');
-  const city=$('fCity').value.trim();
-  const msg=`Olá! Sou ${n}${city?` (${city})`:''}.\nGostaria de um orçamento de: ${$('fSvc').value}.\n${$('fMsg').value.trim()}`;
+  const co=$('fCo').value.trim(),city=$('fCity').value.trim(),det=$('fMsg').value.trim();
+  const msg=[
+    `Olá, equipe Visar! 👋`,
+    ``,
+    `Meu nome é *${n}*${co?`, da empresa *${co}*`:''}.`,
+    `Vi o site de vocês e gostaria de solicitar um orçamento.`,
+    ``,
+    `📌 *Serviço:* ${$('fSvc').value}`,
+    city?`📍 *Cidade:* ${city}`:null,
+    det?`📝 *Detalhes:* ${det}`:null,
+    ``,
+    `Podem me passar valor e prazo? Obrigado!`
+  ].filter(l=>l!==null).join('\n');
   const out=$('out');out.className='on';
   out.innerHTML=`<span>Mensagem pronta! Toque abaixo para abrir o WhatsApp.</span><a class="btn y" href="${esc(waUrl(msg))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Abrir conversa no WhatsApp</a>`;
 });
