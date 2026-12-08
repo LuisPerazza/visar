@@ -127,12 +127,8 @@ nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padd
 .svc-cta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink);opacity:.55;transition:opacity .2s,gap .2s;align-self:flex-start;padding:6px 0}
 .svc-cta svg{width:16px;height:16px}
 .svc:hover .svc-cta,.svc-cta:focus-visible{opacity:1;gap:10px}
-.gfoot{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:18px clamp(22px,2.4vw,32px);border-top:1px solid var(--line);background:var(--paper)}
-.gfoot span{color:var(--mute);font-size:15px}
-.gfoot .btn{min-height:46px;padding:0 20px;font-size:15px}
 @media(max-width:900px){.group,.group:nth-child(2){grid-template-columns:minmax(0,1fr)}.group:nth-child(2) .gimg{order:0}.gimg{min-height:340px}.svc-cta{opacity:1}}
-@media(max-width:560px){.svcs{grid-template-columns:minmax(0,1fr)}.gfoot .btn{width:100%}}
-
+@media(max-width:560px){.svcs{grid-template-columns:minmax(0,1fr)}
 /* portfolio */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff2a;background:none;color:#e8e7e1;font:600 15px "Archivo",sans-serif;cursor:pointer;transition:all .2s}
@@ -387,7 +383,7 @@ const GROUPS=[
  ]}
 ];
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-$('groups').innerHTML=GROUPS.map((g,gi)=>`<article class="group rv"><div class="gimg"><img src="img/${g.img}.jpg" alt="${esc(g.alt)}" loading="lazy" style="object-position:${g.pos}"><div class="gtop"><span class="gnum">0${gi+1}</span></div><div class="gbody"><h3>${esc(g.t)}</h3><p>${esc(g.sub)}</p><a class="glink" href="#portfolio" data-cat="${esc(g.cat)}">Ver trabalhos ${ARR}</a></div></div><div class="gside"><div class="svcs">${g.items.map(s=>`<div class="svc"><div class="ico">${ic(s.i)}</div><div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div><a class="svc-cta" data-wa="Olá! Gostaria de um orçamento de ${esc(s.t)}.">Pedir orçamento ${ARR}</a></div>`).join('')}</div><div class="gfoot"><span>Não sabe qual escolher? A gente te orienta.</span><a class="btn k" data-wa="Olá! Gostaria de um orçamento de ${esc(g.t.toLowerCase())}.">Orçar ${esc(g.t.toLowerCase())}</a></div></div></article>`).join('');
+$('groups').innerHTML=GROUPS.map((g,gi)=>`<article class="group rv"><div class="gimg"><img src="img/${g.img}.jpg" alt="${esc(g.alt)}" loading="lazy" style="object-position:${g.pos}"><div class="gtop"><span class="gnum">0${gi+1}</span></div><div class="gbody"><h3>${esc(g.t)}</h3><p>${esc(g.sub)}</p><a class="glink" href="#portfolio" data-cat="${esc(g.cat)}">Ver trabalhos ${ARR}</a></div></div><div class="gside"><div class="svcs">${g.items.map(s=>`<div class="svc"><div class="ico">${ic(s.i)}</div><div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div><a class="svc-cta" data-wa="Olá! Gostaria de um orçamento de ${esc(s.t)}.">Pedir orçamento ${ARR}</a></div>`).join('')}</div></div></article>`).join('');
 const ALL_SVC=GROUPS.flatMap(g=>g.items.map(s=>s.t));
 
 const words=["Envelopamento","Delete chrome","Frotas","Fachadas em ACM","Letra caixa","Vitrines","Neon flex","Geladeiras","Motos"];
