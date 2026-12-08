@@ -167,20 +167,6 @@ dialog::backdrop{background:#050506ee;backdrop-filter:blur(6px)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li::after{display:none}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
-/* faq */
-.faqgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.faqgrid aside .lead{margin:16px 0 26px}
-details{border-bottom:1px solid var(--line)}
-details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:18px;padding:22px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary i{width:34px;height:34px;border-radius:50%;background:var(--y);flex:none;position:relative;transition:transform .25s}
-summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.5px;background:var(--k);transform:translate(-50%,-50%)}
-summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-details[open] summary i{transform:rotate(45deg)}
-details p{color:var(--mute);padding:0 0 22px;max-width:62ch}
-@media(max-width:900px){.faqgrid{grid-template-columns:minmax(0,1fr)}}
-
 /* contact */
 .ct{background:var(--y);color:var(--k);position:relative}
 .ct::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,var(--k) 0 14px,var(--y) 14px 28px)}
@@ -237,13 +223,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 <header id="hdr">
   <nav aria-label="Principal">
     <a class="brand" href="#topo"><img src="img/logo.jpg" alt="">VISAR</a>
-    <div class="links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+    <div class="links"><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#contato">Contato</a></div>
     <a class="ig" href="https://www.instagram.com/visarcomunicacao/" aria-label="Instagram da Visar"><svg><use href="#i-ig"/></svg></a>
     <a class="btn y" data-wa="Olá! Gostaria de um orçamento.">Pedir orçamento</a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
   <div class="menu" id="menu">
-    <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    <a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Como trabalhamos</a><a href="#contato">Contato</a>
     <a class="btn y" data-wa="Olá! Gostaria de um orçamento."><svg><use href="#i-wa"/></svg>Orçamento pelo WhatsApp</a>
   </div>
 </header>
@@ -319,16 +305,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   </div>
 </section>
 
-<section class="band" id="duvidas" style="padding-top:0">
-  <div class="wrap faqgrid">
-    <aside class="rv">
-      <h2>Dúvidas frequentes</h2>
-      <p class="lead">Não achou o que procura? Chama no WhatsApp que a gente responde.</p>
-      <a class="btn k" data-wa="Olá! Tenho uma dúvida."><svg><use href="#i-wa"/></svg>Tirar dúvida</a>
-    </aside>
-    <div class="rv" id="faq"></div>
-  </div>
-</section>
 
 <section class="band ct" id="contato">
   <div class="wrap ctgrid">
@@ -364,7 +340,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
       <a class="brand" href="#topo"><img src="img/logo.jpg" alt="">VISAR</a>
       <p style="max-width:40ch">Envelopamento e comunicação visual em Joinville/SC. Do projeto à instalação.</p>
     </div>
-    <div><h4>Navegue</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#processo">Como trabalhamos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+    <div><h4>Navegue</h4><ul><li><a href="#servicos">Serviços</a></li><li><a href="#portfolio">Portfólio</a></li><li><a href="#processo">Como trabalhamos</a></li><li></li></ul></div>
     <div><h4>Contato</h4><ul><li><a data-wa="Olá!" id="fWa"></a></li><li><a href="https://www.instagram.com/visarcomunicacao/">Instagram</a></li><li>Joinville – SC</li></ul></div>
   </div>
   <div class="legal"><span id="copy"></span><span>Envelopamento · Comunicação visual</span></div>
@@ -438,15 +414,6 @@ $('dPrev').addEventListener('click',()=>show(cur-1));
 $('dNext').addEventListener('click',()=>show(cur+1));
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 
-const FAQ=[
- ["Quanto tempo dura um envelopamento?","Depende do vinil escolhido e dos cuidados. Na entrega explicamos a durabilidade esperada para o material e como lavar e cuidar."],
- ["O envelopamento estraga a pintura?","Com pintura original em bom estado, o vinil ajuda a proteger contra pequenos riscos e sol. A remoção feita por profissional não danifica a pintura."],
- ["Dá para envelopar só uma parte do carro?","Sim. Teto, capô, retrovisores, faixas e delete chrome são serviços parciais bem procurados."],
- ["Preciso ter a arte pronta?","Não. Podemos criar do zero, adaptar o seu logotipo ou só preparar o seu arquivo para produção."],
- ["Vocês instalam no local?","Fachadas, letra caixa, vitrines e neon são instalados no local. Para carros e motos, combine pelo WhatsApp onde o serviço será feito."],
- ["Como faço o orçamento?","Mande pelo WhatsApp o que precisa, com medidas ou modelo do veículo e, se possível, fotos. Respondemos com valor e prazo."]
-];
-$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}<i aria-hidden="true"></i></summary><p>${esc(a)}</p></details>`).join('');
 
 $('fSvc').innerHTML=ALL_SVC.map(s=>`<option>${esc(s)}</option>`).join('')+'<option>Outro</option>';
 $('waText').textContent="WhatsApp "+WA_TXT;$('fWa').textContent="WhatsApp "+WA_TXT;
